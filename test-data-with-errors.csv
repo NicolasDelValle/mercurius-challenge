@@ -1,0 +1,10 @@
+documento_cliente,fecha_pago,monto,medio_pago,observaciones
+,2026-04-08,1800,efectivo,Missing document test
+47895632,2026-14-01,2400,transferencia,Invalid date test  
+51234987,2026-04-07,-500,efectivo,Negative amount test
+62345981,2026-04-06,abc,tarjeta,Invalid amount test
+98765432,2026-04-05,1200,,Empty payment method test
+11223344,2026-04-04,500,bitcoin,Invalid payment method test
+ThisIsAVeryLongCustomerDocumentThatExceedsLimit,2026-04-03,300,efectivo,Document too long test
+12345678,2024-01-15,150.75,EFECTIVO,Valid payment 1
+87654321,2024-01-16,300.00,TARJETA,Valid payment 2
