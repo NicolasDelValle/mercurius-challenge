@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mercurius - Procesador de Pagos CSV</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Mercurius Payment Processor</h1>
+        <p class="subtitle">Carga y procesa archivos CSV de pagos</p>
+      </header>
+
+      <main>
+        <!-- Upload Form -->
+        <section class="upload-section">
+          <h2>Cargar Archivo CSV</h2>
+          <form id="uploadForm" enctype="multipart/form-data">
+            <div class="file-input-wrapper">
+              <input type="file" id="fileInput" name="file" accept=".csv,text/csv" required />
+              <label for="fileInput" class="file-label">
+                <span id="fileName">Seleccionar archivo...</span>
+                <span class="file-hint">Máximo 5MB</span>
+              </label>
+            </div>
+
+            <button type="submit" id="uploadButton" class="btn-primary">
+              <span id="buttonText">Procesar Archivo</span>
+              <span id="loadingSpinner" class="spinner hidden"></span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+          <h2>Resultados del Procesamiento</h2>
+
+          <div class="summary-cards">
+            <div class="card card-total">
+              <h3>Total de Registros</h3>
+              <p id="totalRecords" class="stat-number">0</p>
+            </div>
+            <div class="card card-success">
+              <h3>Procesados con Éxito</h3>
+              <p id="successCount" class="stat-number">0</p>
+            </div>
+            <div class="card card-error">
+              <h3>Errores</h3>
+              <p id="errorCount" class="stat-number">0</p>
+            </div>
+          </div>
+
+          <div id="batchInfo" class="batch-info">
+            <p><strong>ID del Lote:</strong> <span id="batchId">-</span></p>
+            <p><strong>Procesado:</strong> <span id="processedAt">-</span></p>
+            <p><strong>Email enviado:</strong> <span id="emailStatus">-</span></p>
+          </div>
+
+          <!-- Errors Table (if any) -->
+          <div id="errorsTable" class="errors-table hidden">
+            <h3>Errores Encontrados</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Línea</th>
+                  <th>Error</th>
+                  <th>Datos</th>
+                </tr>
+              </thead>
+              <tbody id="errorsTableBody">
+                <!-- Populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; 2024 Mercurius Payment Processor</p>
+      </footer>
+    </div>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/file-uploader.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
