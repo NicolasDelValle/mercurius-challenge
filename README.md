@@ -24,16 +24,20 @@ npm install
 # Start PostgreSQL with Docker
 docker-compose up -d postgres
 
+# Create .env file
+cp .env.example .env
+
+```
+
+### 3. Environment Configuration
+```bash
+
 # Run migrations
 npx prisma migrate dev
 
 # (Optional) View data with Prisma Studio
 npx prisma studio
-```
 
-### 3. Environment Configuration
-```bash
-cp .env.example .env
 ```
 
 ### 4. Configure Email (see tutorial below)
