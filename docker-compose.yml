@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mercurius-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mercurius
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d mercurius"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mercurius-network
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: mercurius-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://admin:secret@postgres:5432/mercurius
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - mercurius-network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: mercurius-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@mercurius.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    networks:
+      - mercurius-network
+
+volumes:
+  postgres_data:
+
+networks:
+  mercurius-network:
+    driver: bridge
