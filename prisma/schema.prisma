@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}
+
+model PaymentMethod {
+  id        String   @id @default(uuid()) @db.Uuid
+  code      String   @unique @db.VarChar(50)
+  name      String   @db.VarChar(100)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relations
+  payments Payment[]
+
+  @@map("payment_methods")
+}
+
+model Payment {
+  id               String        @id @default(uuid())
+  customerDocument String        @map("customer_document") @db.VarChar(20)
+  paymentDate      DateTime      @map("payment_date") @db.Date
+  amount           Decimal       @db.Decimal(10, 2)
+  paymentMethodId  String        @map("payment_method_id") @db.Uuid
+  observations     String?       @db.Text
+  status           PaymentStatus @default(PROCESSED)
+  batchId          String?       @map("batch_id") @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  paymentMethod PaymentMethod @relation(fields: [paymentMethodId], references: [id])
+
+  @@index([customerDocument, paymentDate])
+  @@index([batchId])
+  @@index([paymentMethodId])
+  @@map("payments")
+}
+
+model ProcessingBatch {
+  id           String @id @default(uuid())
+  filename     String
+  totalRecords Int    @map("total_records")
+  successCount Int    @map("success_count")
+  errorCount   Int    @map("error_count")
+  status       String @default("completed")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("processing_batches")
+}
