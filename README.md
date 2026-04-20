@@ -43,13 +43,7 @@ npx prisma studio
 
 ```
 
-### 4. Configure Email (see tutorial below)
-### 5. Start Server
-```bash
-npm run dev
-```
-
-## Gmail App Password Configuration
+### 4. Configure Email
 
 ### Why App Password is Required
 
@@ -79,6 +73,11 @@ Google will show something like: `duzt anww belk jbsf`
 EMAIL_FROM=your-email@gmail.com
 EMAIL_PASS=duzt anww belk jbsf    # The App Password you generated
 TEST_EMAIL=notification-recipient@gmail.com
+```
+
+### 5. Start Server
+```bash
+npm run dev
 ```
 
 ### Common Issues:
