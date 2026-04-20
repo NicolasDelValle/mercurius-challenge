@@ -35,6 +35,9 @@ cp .env.example .env
 # Run migrations
 npx prisma migrate dev
 
+# Seed initial payment methods
+npm run prisma:seed
+
 # (Optional) View data with Prisma Studio
 npx prisma studio
 
